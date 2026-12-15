@@ -1,6 +1,6 @@
 // The per-tax summary (lines that add up to the headline) and the detailed working table.
 
-import { gbp, gbpPence, rate } from './format.js?v=d06d239889';
+import { gbp, gbpPence, rate } from './format.js?v=ed2825c783';
 
 const COMPONENT = {
   nonSavings: 'Earnings and other income',
@@ -80,6 +80,9 @@ export function renderDetail(tbody, r) {
   if (d.nic.overStatePensionAge) rows.push(row(['None: over State Pension age', '', '', gbpPence(0)], 'note-row'));
   for (const x of d.nic.employee) rows.push(row([`Employee National Insurance, ${x.band === 'main' ? 'main rate' : 'above the Upper Earnings Limit'}`, gbp(x.amount), rate(x.rate), gbpPence(x.amount * x.rate)]));
   for (const x of d.nic.class4) rows.push(row([`Class 4 (self-employed), ${x.band === 'main' ? 'main rate' : 'above the Upper Profits Limit'}`, gbp(x.amount), rate(x.rate), gbpPence(x.amount * x.rate)]));
+  if (d.class4Reduction > 0) {
+    rows.push(row(['Class 4 reduction for employee NI already paid (annual maximum)', '', '', gbpPence(-d.class4Reduction)]));
+  }
   if (d.nic.employer) {
     rows.push(row([`Employer National Insurance, ${rate(d.nic.employer.rate)} (paid by your employer)`, '', '', gbpPence(d.nic.employer.amount)], 'note-row'));
     rows.push(row([`Employer National Insurance counted as yours (${Math.round(d.nic.employer.incidence * 100)}%)`, '', '', gbpPence(d.employerNicBorne)]));

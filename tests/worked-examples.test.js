@@ -46,6 +46,10 @@ const EXAMPLES = [
   ['15. Marriage Allowance', { employmentIncome: 25000, marriageAllowanceRecipient: true }, 3228.40, 3228.40],
   ['16. under 21, employer NI', { age: 20, employmentIncome: 30000, includeEmployerNIC: true }, 4880.40, 4880.40,
     (r) => assert.equal(r.breakdown.erNIC, 0)],
+  ['17. Class 4 annual maximum', { employmentIncome: 60000, selfEmployedProfit: 30000 }, 26991.20, 26991.20,
+    (r) => { assert.equal(r.breakdown.eeNIC, 3210.60); assert.equal(r.breakdown.seNIC, 348.60); }],
+  ['18. partial Class 4 reduction', { employmentIncome: 30000, selfEmployedProfit: 30000 }, 13753.40, 13753.40,
+    (r) => assert.equal(r.breakdown.seNIC, 927)],
 ];
 
 for (const [name, inputs, t26, t27, extra] of EXAMPLES) {
@@ -106,3 +110,23 @@ test('2027-28: three-way allowance split beats or matches a £25-step grid searc
     assert.ok(got <= best + 0.01, `ns ${ns} pr ${pr} sv ${sv} dv ${dv}: engine £${got}, grid £${best.toFixed(2)}`);
   }
 });
+
+for (const year of [Y26, Y27]) {
+  test(year.meta.id + ' combined NI thresholds, contributions and exemptions', () => {
+    const charge = (pay, profit, other = {}) =>
+      run({ employmentIncome: pay, selfEmployedProfit: profit, ...other }, year).breakdown.seNIC;
+    assert.equal(charge(12570, 60000), 2456.60);
+    assert.equal(charge(60000, 12570), 0);
+    assert.equal(charge(20000, 30000), 1045.80);
+    // £30,000 salary leaves £867.60 of main-rate Class 4, covering £14,460 of profit.
+    assert.equal(charge(30000, 27030), 867.60);
+    assert.equal(charge(30000, 27031), 867.62);
+    assert.equal(charge(30000, 60000), 1527);
+    assert.equal(charge(40845, 30000), 348.60);
+    assert.equal(charge(60000, 60000), 948.60);
+    assert.equal(charge(35000, 30000, { salarySacrifice: 5000, includeEmployerNIC: true }), 927);
+    assert.equal(charge(30000, 30000, { pensionNetPay: 5000 }), 927);
+    assert.equal(charge(60000, 30000, { age: 67 }), 0);
+    assert.equal(charge(60000, 30000, { age: 66, reachedStatePensionAge: true }), 0);
+  });
+}
