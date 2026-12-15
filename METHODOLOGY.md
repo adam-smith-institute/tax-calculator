@@ -60,6 +60,12 @@ The calculator follows HMRC's rules:
   taxable pay but not National Insurance.
 - **National Insurance:** worked out on annual earnings. In reality it is charged on each pay
   period, so people whose pay varies through the year may pay a different amount.
+- **Employment and self-employment together:** the calculator estimates the
+  [annual Class 4 maximum](https://www.legislation.gov.uk/uksi/2001/1004/regulation/100)
+  using the main-rate employee NI on your annual pay. This reduces the amount of profit
+  charged at 6%. The remaining profit above the lower profits limit attracts 2%. Only
+  main-rate employee contributions count towards the limit. Your final assessment may
+  differ if your actual payroll contributions differ from this annual estimate.
 - **State Pension age:** above State Pension age you pay no employee or self-employed
   National Insurance. State Pension age is rising from 66 to 67. The calculator treats anyone
   67 or over as past it, and asks people who are 66. It assumes State Pension age was reached

@@ -34,7 +34,7 @@ newer than the parameters. It never changes rates. When it fires (or after any B
 8. **Offer the year in the calculator.** Add it to `YEARS` in `src/app.js` and add a button
    to the year switch in `index.html`. If the "current" year has moved on, change
    `DEFAULT_YEAR` and the labels.
-9. **Worked examples.** Add the new year's figures for the 16 examples and check them by
+9. **Worked examples.** Add the new year's figures for the 18 examples and check them by
    hand.
 10. Run `npm test` and `npm run test:e2e`, open a pull request, have a second person check
     the figures against Annex A, then merge. GitHub Pages publishes within a few minutes.

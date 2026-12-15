@@ -91,7 +91,13 @@ function reference(inp, y) {
   const pay = inp.employmentIncome - inp.salarySacrifice; // net pay pension doesn't reduce NI
   const bands = (x, lo, hi, r1, rUp) => Math.max(0, Math.min(x, hi) - lo) * r1 + Math.max(0, x - hi) * rUp;
   const ee = overSPA ? 0 : r2(bands(pay, n.class1Employee.primaryThreshold, n.class1Employee.upperEarningsLimit, n.class1Employee.mainRate, n.class1Employee.additionalRate));
-  const c4 = overSPA ? 0 : r2(bands(inp.selfEmployedProfit, n.class4.lowerProfitsLimit, n.class4.upperProfitsLimit, n.class4.mainRate, n.class4.additionalRate));
+  // Regulation 100. Start all chargeable profits at the additional rate, then
+  // top up only the portion still eligible for the main rate.
+  const { class4: c, class1Employee: e } = n;
+  const profits = Math.max(0, inp.selfEmployedProfit - c.lowerProfitsLimit);
+  const primary = r2(bands(pay, e.primaryThreshold, e.upperEarningsLimit, e.mainRate, 0));
+  const mainProfits = Math.max(0, c.upperProfitsLimit - c.lowerProfitsLimit - primary / c.mainRate);
+  const c4 = overSPA ? 0 : r2(profits * c.additionalRate + Math.min(profits, mainProfits) * (c.mainRate - c.additionalRate));
   const erThreshold = inp.age < n.class1Employer.under21Age ? n.class1Employer.upperSecondaryThreshold : n.class1Employer.secondaryThreshold;
   const er = inp.includeEmployerNIC ? r2(Math.max(0, pay - erThreshold) * n.class1Employer.rate) : 0;
 

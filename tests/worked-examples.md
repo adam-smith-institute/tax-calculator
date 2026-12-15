@@ -184,3 +184,22 @@ No employer NI below the £50,270 Upper Secondary Threshold. Income tax £3,486,
 | | 2026-27 | 2027-28 |
 |---|---|---|
 | **Total** | **£4,880.40** | **£4,880.40** |
+
+## 17. £60,000 salary and £30,000 self-employment profit
+
+For both tax years, [regulation 100](https://www.legislation.gov.uk/uksi/2001/1004/regulation/100)
+limits the main-rate Class 4 charge. The maximum is 6% of £37,700, or £2,262.
+Main-rate Class 1 contributions of £3,016 use all of it. The £17,430 of profit above
+£12,570 attracts 2%, giving £348.60 of Class 4 and a reduction of £697.20.
+
+Income tax of £23,432, employee NI of £3,210.60 and Class 4 of £348.60 give
+**£26,991.20** in each year.
+
+## 18. £30,000 salary and £30,000 self-employment profit
+
+Main-rate Class 1 of £1,394.40 leaves £867.60 of the £2,262 maximum. At 6% this
+covers £14,460 of the £17,430 chargeable profit. The remaining £2,970 attracts
+2% (£59.40), giving £927 of Class 4.
+
+Income tax of £11,432, employee NI of £1,394.40 and Class 4 of £927 give
+**£13,753.40** in each year.

@@ -5,7 +5,7 @@
     "taxYear": "2026-27",
     "start": "2026-04-06",
     "end": "2027-04-05",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "jurisdiction": "England and Northern Ireland (rUK). Welsh rates of income tax currently match.",
     "fiscalEvent": { "name": "Budget 2026", "date": "2026-10-28", "url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances" },
     "checked": "2026-10-29"
@@ -48,7 +48,7 @@
   "nic": {
     "class1Employee": { "primaryThreshold": 12570, "upperEarningsLimit": 50270, "mainRate": 0.08, "additionalRate": 0.02 },
     "class1Employer": { "secondaryThreshold": 5000, "upperSecondaryThreshold": 50270, "rate": 0.15, "under21Age": 21 },
-    "class4": { "lowerProfitsLimit": 12570, "upperProfitsLimit": 50270, "mainRate": 0.06, "additionalRate": 0.02 },
+    "class4": { "applyAnnualMaximum": true, "lowerProfitsLimit": 12570, "upperProfitsLimit": 50270, "mainRate": 0.06, "additionalRate": 0.02 },
     "statePensionAge": { "askFrom": 66, "certainFrom": 67 },
     "salarySacrificeCap": null
   },
@@ -108,6 +108,7 @@
     "nic.class1Employer.upperSecondaryThreshold": "HMRC rates and thresholds 2026 to 2027: Upper Secondary Threshold (under 21) £50,270 a year: https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
     "nic.class1Employer.rate": "Annex A: employer secondary rate 15%: https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances",
     "nic.class1Employer.under21Age": "HMRC rates and thresholds 2026 to 2027: Upper Secondary Threshold applies to employees under 21: https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+    "nic.class4.applyAnnualMaximum": "Social Security (Contributions) Regulations 2001, reg 100(3), annual maximum when Class 1 is also due: https://www.legislation.gov.uk/uksi/2001/1004/regulation/100",
     "nic.class4.lowerProfitsLimit": "Annex A: Class 4 Lower Profits Limit £12,570: https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances",
     "nic.class4.upperProfitsLimit": "Annex A: Class 4 Upper Profits Limit £50,270: https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances",
     "nic.class4.mainRate": "Annex A: Class 4 main rate 6%: https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances",

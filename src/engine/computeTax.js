@@ -307,9 +307,11 @@ export function computeTax(inputs, params) {
   const sacrificeOffNic = Math.min(salarySacrifice, nic.salarySacrificeCap ?? Infinity);
   const nicBase = Math.max(0, (inputs.employmentIncome || 0) - sacrificeOffNic);
   let eeNIC = 0;
+  let mainClass1 = 0;
   if (nicBase > ee.primaryThreshold) {
     const mainSlice = Math.min(nicBase, ee.upperEarningsLimit) - ee.primaryThreshold;
-    if (mainSlice > 0) eeNIC += mainSlice * ee.mainRate;
+    mainClass1 = mainSlice * ee.mainRate;
+    eeNIC += mainClass1;
     const addSlice = Math.max(0, nicBase - ee.upperEarningsLimit);
     if (addSlice > 0) eeNIC += addSlice * ee.additionalRate;
   }
@@ -320,6 +322,7 @@ export function computeTax(inputs, params) {
   // Class 4 NICs on self-employed profit
   const c4 = nic.class4;
   let seNIC = 0;
+  let class4Reduction = 0;
   if (selfEmployedProfit > c4.lowerProfitsLimit) {
     const mainSlice = Math.min(selfEmployedProfit, c4.upperProfitsLimit) - c4.lowerProfitsLimit;
     if (mainSlice > 0) seNIC += mainSlice * c4.mainRate;
@@ -336,6 +339,19 @@ export function computeTax(inputs, params) {
   if (overSPA) {
     eeNIC = 0;
     seNIC = 0;
+  } else if (c4.applyAnnualMaximum && mainClass1 > 0 && seNIC > 0) {
+    // Regulation 100, steps 1–9. Only main-rate employee contributions
+    // reduce the available main-rate Class 4 amount. The excess profits
+    // still attract the additional rate, including any above the upper limit.
+    const maximum = (c4.upperProfitsLimit - c4.lowerProfitsLimit) * c4.mainRate;
+    const room = Math.max(0, round2(maximum - round2(mainClass1)));
+    const profits = selfEmployedProfit - c4.lowerProfitsLimit;
+    if (room < profits * c4.mainRate) {
+      const excess = profits - room / c4.mainRate;
+      const adjusted = round2(room + excess * c4.additionalRate);
+      class4Reduction = round2(seNIC - adjusted);
+      seNIC = adjusted;
+    }
   }
 
   // Employer Class 1 NICs (optional); under-21s only above the Upper Secondary Threshold
@@ -422,6 +438,7 @@ export function computeTax(inputs, params) {
       savingsStatus: itx.status,
       allowances: { personalAllowance: PA, blindPersonsAllowance: bpa },
       nic: nicDetail(nicBase, selfEmployedProfit, overSPA, erNIC, inputs, params),
+      ...(class4Reduction > 0 ? { class4Reduction } : {}),
       cgt: [
         { component: 'residential', band: 'basic', amount: propInBasic, rate: cgt.rates.basic },
         { component: 'residential', band: 'higher', amount: propTaxable - propInBasic, rate: cgt.rates.higher },

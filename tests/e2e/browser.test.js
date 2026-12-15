@@ -88,6 +88,22 @@ for (const [name, form, inputs] of CASES) {
   });
 }
 
+test('combined NI reduction appears in the breakdown and clears when salary is removed', async () => {
+  const { page } = await open();
+  await fill(page, { empInc: '60000', seInc: '30000' });
+  const reduction = page.locator('#detail-body tr').filter({ hasText: 'Class 4 reduction' });
+  for (const year of ['2026-27', '2027-28']) {
+    await page.click('[data-year="' + year + '"]');
+    assert.equal(await reduction.locator('td:last-child').textContent(), '−£697.20');
+    assert.equal(await page.textContent('#detail-body tr:last-child td:last-child'), '£26,991.20');
+    assert.equal(await page.textContent('#total'), '£26,991');
+  }
+  await page.fill('#empInc', '0');
+  assert.equal(await reduction.count(), 0);
+  assert.equal(await page.textContent('#detail-body tr:last-child td:last-child'), '£4,531.80');
+  await page.close();
+});
+
 test('pie chart shares the headline total over TES less exclusions, with every category in the legend', async () => {
   const { page } = await open();
   await page.click('#tab-spend');
